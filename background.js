@@ -4,6 +4,25 @@ let history = [];
 let pointer = -1;
 let navigating = false;
 
+console.log("[TabHistory] Service Worker started");
+
+async function saveState() {
+  try {
+    await chrome.storage?.session?.set({ state: { history, pointer } });
+  } catch {}
+}
+
+async function restoreState() {
+  try {
+    const result = await chrome.storage?.session?.get("state");
+    if (result?.state) {
+      history = result.state.history;
+      pointer = result.state.pointer;
+      console.log("[TabHistory] State restored:", { history, pointer });
+    }
+  } catch {}
+}
+
 function addToHistory(tabId) {
   if (pointer < history.length - 1) {
     history = history.slice(0, pointer + 1);
@@ -18,15 +37,20 @@ function addToHistory(tabId) {
   }
 
   pointer = history.length - 1;
+  saveState();
+  console.log("[TabHistory] Added tab:", tabId, "| history:", [...history], "| pointer:", pointer);
 }
 
 async function navigateTo(tabId) {
+  console.log("[TabHistory] Navigating to tab:", tabId);
   navigating = true;
   try {
     await chrome.tabs.update(tabId, { active: true });
     const tab = await chrome.tabs.get(tabId);
     await chrome.windows.update(tab.windowId, { focused: true });
-  } catch {
+    console.log("[TabHistory] Navigation success:", tabId);
+  } catch (e) {
+    console.warn("[TabHistory] Navigation failed:", tabId, e.message);
     removeTabFromHistory(tabId);
     navigating = false;
     return false;
@@ -48,38 +72,60 @@ function removeTabFromHistory(tabId) {
 
   if (pointer >= history.length) pointer = history.length - 1;
   if (pointer < 0 && history.length > 0) pointer = 0;
+  saveState();
+  if (indices.length > 0) {
+    console.log("[TabHistory] Removed tab:", tabId, "| history:", [...history], "| pointer:", pointer);
+  }
 }
 
 async function goBack() {
-  if (pointer <= 0) return;
+  console.log("[TabHistory] goBack called | pointer:", pointer, "| history length:", history.length);
+  if (pointer <= 0) {
+    console.log("[TabHistory] goBack: already at start, nothing to do");
+    return;
+  }
 
   let target = pointer - 1;
   while (target >= 0) {
     const success = await navigateTo(history[target]);
     if (success) {
       pointer = target;
+      saveState();
+      console.log("[TabHistory] goBack: moved to pointer:", pointer);
       return;
     }
     target--;
   }
+  console.log("[TabHistory] goBack: no valid tab found");
 }
 
 async function goForward() {
-  if (pointer >= history.length - 1) return;
+  console.log("[TabHistory] goForward called | pointer:", pointer, "| history length:", history.length);
+  if (pointer >= history.length - 1) {
+    console.log("[TabHistory] goForward: already at end, nothing to do");
+    return;
+  }
 
   let target = pointer + 1;
   while (target < history.length) {
     const success = await navigateTo(history[target]);
     if (success) {
       pointer = target;
+      saveState();
+      console.log("[TabHistory] goForward: moved to pointer:", pointer);
       return;
     }
     target++;
   }
+  console.log("[TabHistory] goForward: no valid tab found");
 }
 
 chrome.tabs.onActivated.addListener(({ tabId }) => {
-  if (navigating) return;
+  if (navigating) {
+    console.log("[TabHistory] onActivated skipped (navigating):", tabId);
+    return;
+  }
+  console.log("[TabHistory] onActivated:", tabId);
   addToHistory(tabId);
 });
 
@@ -88,11 +134,17 @@ chrome.tabs.onRemoved.addListener((tabId) => {
 });
 
 chrome.commands.onCommand.addListener((command) => {
+  console.log("[TabHistory] Command received:", command);
   if (command === "go-back") goBack();
   else if (command === "go-forward") goForward();
 });
 
-chrome.runtime.onInstalled.addListener(async () => {
+console.log("[TabHistory] Listeners registered");
+
+restoreState().then(async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (tab) addToHistory(tab.id);
+  if (tab) {
+    console.log("[TabHistory] Initial tab:", tab.id);
+    addToHistory(tab.id);
+  }
 });

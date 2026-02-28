@@ -6,8 +6,8 @@ Chrome のタブ切り替え履歴をキーボードショートカットで前�
 
 | 操作 | Mac | Windows / Linux |
 |------|-----|-----------------|
-| 前のタブに戻る | `Cmd + Shift + H` | `Ctrl + Shift + H` |
-| 次のタブに進む | `Cmd + Shift + L` | `Ctrl + Shift + L` |
+| 前のタブに戻る | `Option + ←` | `Alt + ←` |
+| 次のタブに進む | `Option + →` | `Alt + →` |
 
 ## インストール方法
 
