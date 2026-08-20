@@ -63,10 +63,19 @@
     render();
   }
 
+  function historyIndexFromVisual(visualIndex) {
+    return items.length - 1 - visualIndex;
+  }
+
+  function visualIndexFromHistory(historyIndex) {
+    return items.length - 1 - historyIndex;
+  }
+
   function render() {
     listEl.replaceChildren();
     emptyEl.hidden = items.length > 0;
-    items.forEach((item, index) => {
+    [...items].reverse().forEach((item, visualIndex) => {
+      const index = historyIndexFromVisual(visualIndex);
       const button = document.createElement("button");
       button.type = "button";
       button.className = "item";
@@ -102,10 +111,10 @@
   }
 
   function syncSelection() {
-    [...listEl.children].forEach((button, index) => {
-      button.classList.toggle("selected", index === selectedIndex);
+    [...listEl.children].forEach((button, visualIndex) => {
+      button.classList.toggle("selected", historyIndexFromVisual(visualIndex) === selectedIndex);
     });
-    listEl.children[selectedIndex]?.scrollIntoView({ block: "nearest" });
+    listEl.children[visualIndexFromHistory(selectedIndex)]?.scrollIntoView({ block: "nearest" });
   }
 
   function move(delta) {
@@ -131,11 +140,11 @@
       }
       return;
     }
-    if (key === "ArrowUp" || key === "j" || key === "J") {
+    if (key === "ArrowDown" || key === "j" || key === "J") {
       event.preventDefault();
       event.stopPropagation();
       move(-1);
-    } else if (key === "ArrowDown" || key === "k" || key === "K") {
+    } else if (key === "ArrowUp" || key === "k" || key === "K") {
       event.preventDefault();
       event.stopPropagation();
       move(1);
