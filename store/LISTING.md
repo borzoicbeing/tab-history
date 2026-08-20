@@ -1,6 +1,6 @@
 # Chrome ウェブストア提出用メモ
 
-ダッシュボードにそのまま貼れる文面です。提出用 zip は `store/tab-history-1.2.4.zip`。
+ダッシュボードにそのまま貼れる文面です。提出用 zip は `store/tab-history-1.2.4.zip`（開発用 `key` なし）。
 ストア画像を作り直すときは `python3 store/capture_shots.py`。
 
 公開 URL: https://chrome.google.com/webstore/devconsole  

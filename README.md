@@ -20,7 +20,7 @@ Chrome のタブ切り替え履歴を、キーボードショートカットで�
 
 ### Chrome ウェブストア（準備中）
 
-提出用パッケージと掲載文面は `store/` を参照。手順は [store/LISTING.md](store/LISTING.md)。
+提出用 zip は `store/tab-history-1.2.4.zip`（`key` なし）。掲載文面は [store/LISTING.md](store/LISTING.md)。
 
 ### 手動（デベロッパーモード）
 
