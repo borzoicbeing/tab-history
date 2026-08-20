@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tab History",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Navigate back and forward through your tab switching history with keyboard shortcuts.",
   "homepage_url": "https://github.com/borzoicbeing/tab-history",
   "permissions": ["tabs", "storage"],
@@ -17,26 +17,26 @@
     }
   },
   "commands": {
-    "go-back": {
+    "history-back": {
       "suggested_key": {
         "default": "Ctrl+J",
         "mac": "Command+J"
       },
-      "description": "Go back to previous tab in history"
+      "description": "前のタブに戻る"
     },
-    "go-forward": {
+    "history-forward": {
       "suggested_key": {
         "default": "Ctrl+K",
         "mac": "Command+K"
       },
-      "description": "Go forward to next tab in history"
+      "description": "次のタブに進む"
     },
-    "show-picker": {
+    "history-picker": {
       "suggested_key": {
         "default": "Ctrl+Shift+Comma",
         "mac": "Command+Shift+Comma"
       },
-      "description": "Show tab history picker"
+      "description": "履歴一覧を開く"
     }
   },
   "icons": {

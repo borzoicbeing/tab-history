@@ -213,9 +213,9 @@ chrome.action.onClicked.addListener(() => {
 });
 
 chrome.commands.onCommand.addListener((command) => {
-  if (command === "go-back") goBack();
-  else if (command === "go-forward") goForward();
-  else if (command === "show-picker") openPicker();
+  if (command === "history-back") goBack();
+  else if (command === "history-forward") goForward();
+  else if (command === "history-picker") openPicker();
 });
 
 chrome.runtime.onConnect.addListener((port) => {
@@ -256,7 +256,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 async function missingCommandNames() {
   const commands = await chrome.commands.getAll();
   return commands
-    .filter((command) => command.name === "go-back" || command.name === "go-forward")
+    .filter((command) => command.name === "history-back" || command.name === "history-forward")
     .filter((command) => !command.shortcut)
     .map((command) => command.name);
 }

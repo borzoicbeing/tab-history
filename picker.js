@@ -149,7 +149,7 @@ async function showShortcutHint() {
   if (isDemo || !chrome.commands?.getAll) return;
   const commands = await chrome.commands.getAll();
   const missing = commands.some((command) => {
-    return (command.name === "go-back" || command.name === "go-forward") && !command.shortcut;
+    return (command.name === "history-back" || command.name === "history-forward") && !command.shortcut;
   });
   const hint = document.getElementById("shortcut-hint");
   if (!missing) return;
