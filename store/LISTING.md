@@ -18,17 +18,19 @@
 **Name:** Tab History
 
 **Summary（短い説明 / 132文字以内）:**  
-タブの切り替え履歴を ⌥J / ⌥K で前後に移動。⌥⇧J で一覧から選べます。
+一個前に見ていたタブ、どこ行った？ ⌥J で戻れる。迷子にならないタブ履歴。
 
 English summary:  
-Move back and forward through tab history with Alt+J / Alt+K. Open the list with Alt+Shift+J.
+Lost the tab you were just looking at? Jump back with Alt+J. Tab history that doesn't get you lost.
 
 **Category:** Productivity
 
 **Detailed description（日本語）:**
 
 ```
-タブの切り替え履歴を、キーボードショートカットで前後に移動できます。ブラウザの「戻る / 進む」と同じ感覚です。履歴一覧から選ぶこともできます。
+一個前に見ていたタブ、どこ行った？ と迷子になることは、もうありません。
+
+タブを切り替えた順番を覚えておきます。ブラウザの「戻る / 進む」と同じ感覚で、さっきまで見ていたタブにすぐ戻れます。履歴一覧から選ぶこともできます。
 
 ■ ショートカット
 • 戻る: ⌥J（Windows / Linux は Alt+J）
@@ -52,7 +54,9 @@ Move back and forward through tab history with Alt+J / Alt+K. Open the list with
 **Detailed description（English, optional locale）:**
 
 ```
-Move back and forward through the tabs you recently switched to. Same idea as the browser Back / Forward buttons, but for tabs. You can also pick from a history list.
+Lost the tab you were just looking at? Not anymore.
+
+Tab History remembers the order you switched tabs. Jump back the same way you use Back / Forward in the browser, or pick from the history list.
 
 Shortcuts
 • Back: Alt+J (Option+J on Mac)
@@ -80,8 +84,6 @@ Tab titles and URLs are read only on your device so the picker can show them. No
 | Store icon | `icons/icon128.png` | 128×128 |
 | Screenshot 1 | `store/assets/screenshot-1.png` | 1280×800 |
 | Screenshot 2 | `store/assets/screenshot-2.png` | 1280×800 |
-| Screenshot 3 | `store/assets/screenshot-3.png` | 1280×800 |
-| Screenshot 4 | `store/assets/screenshot-4.png` | 1280×800 |
 | Small promo tile | `store/assets/promo-small.png` | 440×280 |
 | Marquee (任意) | `store/assets/promo-marquee.png` | 1400×560 |
 

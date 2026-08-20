@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>Tab History shot 2</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 1280px;
+      height: 800px;
+      background: #f1f6fb;
+      color: #223040;
+      font-family: Inter, "WenQuanYi Micro Hei", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+    }
+    .card {
+      position: absolute;
+      inset: 70px 80px;
+      background: #fff;
+      border-radius: 32px;
+      box-shadow: 0 18px 50px rgba(20, 40, 70, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      padding: 48px 56px;
+      box-sizing: border-box;
+    }
+    .copy {
+      flex: 1;
+      min-width: 0;
+    }
+    .copy h2 {
+      margin: 0 0 16px;
+      font-size: 34px;
+      line-height: 1.45;
+      color: #1c314e;
+    }
+    .copy p {
+      margin: 0 0 28px;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #5c6e82;
+    }
+    .copy .hint {
+      font-size: 16px;
+      color: #4a90d9;
+      font-weight: 600;
+    }
+    .popup {
+      flex: none;
+      width: 360px;
+      height: 480px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(20, 40, 70, 0.16);
+      border: 1px solid #d6e0ea;
+      background: #f4f8fb;
+    }
+    iframe {
+      width: 360px;
+      height: 480px;
+      border: 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="copy">
+      <h2>さっきまで見てたタブに、<br>すぐ戻れる。</h2>
+      <p>タブを切り替えた順番を覚えておきます。一覧から選んでも、ショートカットで一つ前に戻っても大丈夫です。</p>
+      <p class="hint">⌥⇧J で一覧　J / K で上下　Enter で移動</p>
+    </div>
+    <div class="popup">
+      <iframe src="../../picker.html?demo=1" title="Tab History picker"></iframe>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,11 +1,11 @@
 const listEl = document.getElementById("list");
 const emptyEl = document.getElementById("empty");
+const isDemo = new URLSearchParams(location.search).has("demo");
 
 let items = [];
 let selectedIndex = -1;
 let currentIndex = -1;
-
-const port = chrome.runtime.connect({ name: "picker" });
+let port = null;
 
 function hostFromUrl(url) {
   try {
@@ -77,20 +77,38 @@ function move(delta) {
 
 function select(index = selectedIndex) {
   if (index < 0 || index >= items.length) return;
+  if (isDemo) return;
   port.postMessage({ type: "select", index });
   window.close();
 }
 
-port.onMessage.addListener((message) => {
-  if (message.type === "state") {
-    items = message.items || [];
-    selectedIndex = Number.isInteger(message.selectedIndex) ? message.selectedIndex : items.length - 1;
-    currentIndex = selectedIndex;
-    render();
-  } else if (message.type === "move") {
-    move(message.delta);
-  }
-});
+function bindPort() {
+  port = chrome.runtime.connect({ name: "picker" });
+  port.onMessage.addListener((message) => {
+    if (message.type === "state") {
+      items = message.items || [];
+      selectedIndex = Number.isInteger(message.selectedIndex) ? message.selectedIndex : items.length - 1;
+      currentIndex = selectedIndex;
+      render();
+    } else if (message.type === "move") {
+      move(message.delta);
+    }
+  });
+  port.postMessage({ type: "ready" });
+}
+
+function loadDemo() {
+  items = [
+    { title: "Pull request #128 review", url: "https://github.com/borzoicbeing/tab-history", favIconUrl: "https://www.google.com/s2/favicons?domain=github.com&sz=32" },
+    { title: "仕様メモ / Tab switcher", url: "https://www.notion.so", favIconUrl: "https://www.google.com/s2/favicons?domain=notion.so&sz=32" },
+    { title: "Inbox (32)", url: "https://mail.google.com", favIconUrl: "https://www.google.com/s2/favicons?domain=mail.google.com&sz=32" },
+    { title: "Stack Overflow", url: "https://stackoverflow.com", favIconUrl: "https://www.google.com/s2/favicons?domain=stackoverflow.com&sz=32" },
+    { title: "カレンダー", url: "https://calendar.google.com", favIconUrl: "https://www.google.com/s2/favicons?domain=calendar.google.com&sz=32" },
+  ];
+  selectedIndex = 1;
+  currentIndex = 4;
+  render();
+}
 
 document.addEventListener("keydown", (event) => {
   const key = event.key;
@@ -115,4 +133,5 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-port.postMessage({ type: "ready" });
+if (isDemo) loadDemo();
+else bindPort();

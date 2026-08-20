@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>Tab History shot 1</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 1280px;
+      height: 800px;
+      background: #f1f6fb;
+      color: #223040;
+      font-family: Inter, "WenQuanYi Micro Hei", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+    }
+    .card {
+      position: absolute;
+      inset: 70px 80px;
+      background: #fff;
+      border-radius: 32px;
+      box-shadow: 0 18px 50px rgba(20, 40, 70, 0.12);
+      padding: 64px 80px 56px;
+      box-sizing: border-box;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .brand img { width: 72px; height: 72px; }
+    .brand h1 {
+      margin: 0;
+      font-size: 42px;
+      letter-spacing: -0.03em;
+      color: #1c314e;
+    }
+    .line1 {
+      margin: 0 0 10px;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #1c314e;
+    }
+    .line2 {
+      margin: 0 0 40px;
+      font-size: 26px;
+      color: #4a90d9;
+      font-weight: 600;
+    }
+    .keys {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .key {
+      width: 168px;
+    }
+    .cap {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #d6e0ea;
+      border-radius: 16px;
+      background: #f8fafc;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #1c314e;
+    }
+    .key span {
+      display: block;
+      margin-top: 10px;
+      text-align: center;
+      color: #5c6e82;
+      font-size: 18px;
+    }
+    .note {
+      margin: 0;
+      color: #5c6e82;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <img src="../../icons/icon128.png" alt="">
+      <h1>Tab History</h1>
+    </div>
+    <p class="line1">一個前に見ていたタブ、どこ行った？</p>
+    <p class="line2">迷子になることは、もうありません。</p>
+    <div class="keys">
+      <div class="key">
+        <div class="cap">⌥ J</div>
+        <span>戻る</span>
+      </div>
+      <div class="key">
+        <div class="cap">⌥ K</div>
+        <span>進む</span>
+      </div>
+    </div>
+    <p class="note">Windows / Linux は Alt+J / Alt+K</p>
+  </div>
+</body>
+</html>
