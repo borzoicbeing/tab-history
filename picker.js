@@ -133,5 +133,23 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+async function showShortcutHint() {
+  if (isDemo || !chrome.commands?.getAll) return;
+  const commands = await chrome.commands.getAll();
+  const missing = commands.some((command) => {
+    return (command.name === "go-back" || command.name === "go-forward") && !command.shortcut;
+  });
+  const hint = document.getElementById("shortcut-hint");
+  if (!missing) return;
+  hint.hidden = false;
+  hint.addEventListener("click", (event) => {
+    event.preventDefault();
+    chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+  });
+}
+
 if (isDemo) loadDemo();
-else bindPort();
+else {
+  bindPort();
+  showShortcutHint();
+}

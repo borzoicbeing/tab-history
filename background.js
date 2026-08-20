@@ -194,6 +194,21 @@ chrome.runtime.onConnect.addListener((port) => {
   });
 });
 
+async function missingCommandNames() {
+  const commands = await chrome.commands.getAll();
+  return commands
+    .filter((command) => command.name === "go-back" || command.name === "go-forward")
+    .filter((command) => !command.shortcut)
+    .map((command) => command.name);
+}
+
+chrome.runtime.onInstalled.addListener(async (details) => {
+  if (details.reason !== "install") return;
+  const missing = await missingCommandNames();
+  if (missing.length === 0) return;
+  chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+});
+
 restoreState().then(async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (tab && !isOwnUrl(tab.url)) addToHistory(tab.id);
