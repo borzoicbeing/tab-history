@@ -10,15 +10,15 @@
   "commands": {
     "go-back": {
       "suggested_key": {
-        "default": "Alt+Left",
-        "mac": "Alt+Left"
+        "default": "Ctrl+J",
+        "mac": "Ctrl+J"
       },
       "description": "Go back to previous tab in history"
     },
     "go-forward": {
       "suggested_key": {
-        "default": "Alt+Right",
-        "mac": "Alt+Right"
+        "default": "Ctrl+K",
+        "mac": "Ctrl+K"
       },
       "description": "Go forward to next tab in history"
     }
