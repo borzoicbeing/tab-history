@@ -30,6 +30,8 @@ Chrome のタブ切り替え履歴を、キーボードショートカットで�
 4. 「パッケージ化されていない拡張機能を読み込む」をクリック
 5. `tab-history` フォルダを選択
 
+初回インストール時のショートカット割り当てを確認したいときは、いまの Tab History を削除してから同じフォルダを読み直す。`manifest.json` の `key` で拡張機能 ID を `cbbipldleinbgpfllkdpkegjbfogenif` に固定しているので、Chrome は新しい拡張機能として扱う。
+
 ## ショートカットの変更
 
 Chrome のショートカットは `chrome://extensions/shortcuts` から変更できる。
