@@ -1,6 +1,7 @@
 # Chrome ウェブストア提出用メモ
 
 ダッシュボードにそのまま貼れる文面です。提出用 zip は `store/tab-history-1.1.0.zip`。
+ストア画像を作り直すときは `python3 store/capture_shots.py`。
 
 公開 URL: https://chrome.google.com/webstore/devconsole  
 料金: デベロッパー登録 $5（初回のみ）
