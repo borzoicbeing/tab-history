@@ -127,6 +127,10 @@ header p {
   text-align: center;
 }
 
+#empty[hidden] {
+  display: none;
+}
+
 footer {
   display: flex;
   flex-wrap: wrap;
