@@ -1,6 +1,6 @@
 # Chrome ウェブストア提出用メモ
 
-ダッシュボードにそのまま貼れる文面です。提出用 zip は `store/tab-history-1.2.2.zip`。
+ダッシュボードにそのまま貼れる文面です。提出用 zip は `store/tab-history-1.2.3.zip`。
 ストア画像を作り直すときは `python3 store/capture_shots.py`。
 
 公開 URL: https://chrome.google.com/webstore/devconsole  
@@ -9,7 +9,7 @@
 ## 1. パッケージ
 
 1. [デベロッパー ダッシュボード](https://chrome.google.com/webstore/devconsole) で「新しいアイテム」
-2. `store/tab-history-1.2.2.zip` をアップロード
+2. `store/tab-history-1.2.3.zip` をアップロード
 3. 以下を入力して下書き保存
 
 ## 2. Store listing
@@ -105,6 +105,9 @@ Keeps the in-memory tab-ID history available if Chrome restarts the extension se
 
 **Permission justification — tabs:**  
 Needed to switch to a tab in the history and to show that tab's title, URL, and favicon in the history picker. Tab History does not send this data off the device.
+
+**Permission justification — scripting / activeTab:**  
+Used only to draw the history picker as an overlay on the current tab. This keeps the picker inside the same fullscreen window on macOS. The extension does not read or change page content.
 
 **Remote code:**  
 No, I am not using remote code.

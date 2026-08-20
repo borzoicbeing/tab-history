@@ -1,0 +1,149 @@
+:host {
+  all: initial;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(20, 32, 48, 0.45);
+  font: 13px/1.45 "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #223040;
+}
+
+.panel {
+  width: min(400px, 100%);
+  max-height: min(560px, 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #f4f8fb;
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(20, 40, 70, 0.28);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 10px;
+  background: #fff;
+  border-bottom: 1px solid #d6e0ea;
+}
+
+.logo {
+  width: 28px;
+  height: 28px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 14px;
+  color: #1c314e;
+}
+
+header p {
+  margin: 0;
+  color: #5c6e82;
+  font-size: 11px;
+}
+
+#list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  overflow: auto;
+  flex: 1;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.item:hover {
+  background: #eef4fb;
+}
+
+.item.selected {
+  background: #e4f0fb;
+  box-shadow: inset 0 0 0 1px #bdd4ec;
+}
+
+.item.current .title::after {
+  content: " いま";
+  margin-left: 6px;
+  color: #4a90d9;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.favicon {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: #d9e4ef;
+  flex: none;
+}
+
+.text {
+  min-width: 0;
+  flex: 1;
+}
+
+.title,
+.host {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.host {
+  color: #5c6e82;
+  font-size: 11px;
+}
+
+#empty {
+  margin: 24px 16px;
+  color: #5c6e82;
+  text-align: center;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 14px 12px;
+  color: #5c6e82;
+  background: #fff;
+  border-top: 1px solid #d6e0ea;
+  font-size: 11px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 1px 5px;
+  border: 1px solid #d6e0ea;
+  border-radius: 4px;
+  background: #f4f8fb;
+  font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+}

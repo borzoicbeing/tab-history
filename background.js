@@ -4,7 +4,6 @@ let history = [];
 let pointer = -1;
 let navigating = false;
 let pickerPort = null;
-let pickerWindowId = null;
 
 async function saveState() {
   try {
@@ -46,9 +45,12 @@ function addToHistory(tabId) {
 async function navigateTo(tabId) {
   navigating = true;
   try {
-    await chrome.tabs.update(tabId, { active: true });
+    const current = await chrome.windows.getLastFocused().catch(() => null);
     const tab = await chrome.tabs.get(tabId);
-    await chrome.windows.update(tab.windowId, { focused: true });
+    await chrome.tabs.update(tabId, { active: true });
+    if (current?.id != null && tab.windowId !== current.id) {
+      await chrome.windows.update(tab.windowId, { focused: true });
+    }
   } catch (e) {
     removeTabFromHistory(tabId);
     navigating = false;
@@ -158,35 +160,30 @@ async function getPickerState() {
   return { items, selectedIndex: pointer };
 }
 
+function canInject(url = "") {
+  return /^(https?:|file:|ftp:)/i.test(url);
+}
+
 async function openPicker() {
-  if (pickerWindowId != null) {
+  const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+  if (tab?.id && canInject(tab.url)) {
     try {
-      await chrome.windows.update(pickerWindowId, { focused: true });
+      await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        files: ["overlay.js"],
+      });
       return;
-    } catch {
-      pickerWindowId = null;
-    }
+    } catch {}
   }
 
-  const current = await chrome.windows.getLastFocused({
-    windowTypes: ["normal"],
-  }).catch(() => null);
-
-  const width = 400;
-  const height = 560;
-  const left = Math.round((current?.left ?? 200) + ((current?.width ?? 1200) - width) / 2);
-  const top = Math.round((current?.top ?? 80) + ((current?.height ?? 800) - height) / 3);
-
-  const win = await chrome.windows.create({
-    url: chrome.runtime.getURL("picker.html"),
-    type: "popup",
-    focused: true,
-    width,
-    height,
-    left,
-    top,
-  });
-  pickerWindowId = win.id;
+  await chrome.action.setPopup({ popup: "picker.html" });
+  try {
+    await chrome.action.openPopup();
+  } catch {
+    pickerPort?.postMessage({ type: "close" });
+  } finally {
+    await chrome.action.setPopup({ popup: "" });
+  }
 }
 
 chrome.tabs.onActivated.addListener(async ({ tabId }) => {
@@ -202,10 +199,6 @@ chrome.tabs.onActivated.addListener(async ({ tabId }) => {
 
 chrome.tabs.onRemoved.addListener((tabId) => {
   removeTabFromHistory(tabId);
-});
-
-chrome.windows.onRemoved.addListener((id) => {
-  if (id === pickerWindowId) pickerWindowId = null;
 });
 
 chrome.action.onClicked.addListener(() => {

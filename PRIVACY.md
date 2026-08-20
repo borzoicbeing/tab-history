@@ -34,6 +34,7 @@ Tab History does not sell, share, or transfer data to third parties.
 
 - **storage** — keep the local tab-ID history available if Chrome restarts the extension's background worker.
 - **tabs** — read tab titles, URLs, and favicons to display the history picker. Tab IDs are also used to switch to a selected tab.
+- **scripting / activeTab** — draw the history picker as an overlay on the current tab. Page content is not read or changed.
 
 ## Contact
 
@@ -77,6 +78,7 @@ Tab History は、最近切り替えたタブの履歴をショートカット�
 
 - **storage** — Chrome がバックグラウンド処理を再起動しても、端末内のタブ ID 履歴を保持するため。
 - **tabs** — 履歴一覧にタイトル・URL・ファビコンを出すため。選択したタブへの移動にも使います。
+- **scripting / activeTab** — 今見ているタブの上に履歴一覧を重ねて出すため。ページ内容は読みません。
 
 ## 問い合わせ
 

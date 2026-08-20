@@ -1,11 +1,17 @@
 {
   "manifest_version": 3,
   "name": "Tab History",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4jkizDnt/oyozzRlUZUT4t1slX+1Ccr5lgAol0z1FKzZlZ2uBtjGKNtGZw/kCOVEgbpzYZ4MUIuf93vLIudb0C4yIqSqtvcug31/Y8TTUTSNOT9lNq9P9xRmJybPQRvAeNtTqpXccduOzxAmilbLrsjItPEZvt0SkwjIN8JB6h1BSx9VAJvqMl7rdFsCBXa//PQ0edhBz0s7ZbJ6UkGIJfOELPu+Wg6uT+87cJ50S2Vh0b5lySdhoVB+nc2H4CI59N6e9F/nhZkBTJ59pK8UgZIqF3VtDqVo8PwmVI9WdyM6mlP0yFqbZCYyGpa9HF4IOVgORANhfWyoXU9Q0sK/4QIDAQAB",
   "description": "Navigate back and forward through your tab switching history with keyboard shortcuts.",
   "homepage_url": "https://github.com/borzoicbeing/tab-history",
-  "permissions": ["tabs", "storage"],
+  "permissions": ["tabs", "storage", "scripting", "activeTab"],
+  "web_accessible_resources": [
+    {
+      "resources": ["overlay.css", "icons/icon16.png", "icons/icon48.png"],
+      "matches": ["<all_urls>"]
+    }
+  ],
   "background": {
     "service_worker": "background.js"
   },

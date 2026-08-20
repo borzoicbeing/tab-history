@@ -14,6 +14,8 @@ rm -f "$out"
     picker.html \
     picker.css \
     picker.js \
+    overlay.js \
+    overlay.css \
     icons/icon16.png \
     icons/icon48.png \
     icons/icon128.png
