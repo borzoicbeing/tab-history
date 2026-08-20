@@ -11,15 +11,28 @@ Chrome のタブ切り替え履歴をキーボードショートカットで前�
 
 ## インストール方法
 
+### Chrome ウェブストア（準備中）
+
+提出用パッケージと掲載文面は `store/` を参照。手順は [store/LISTING.md](store/LISTING.md)。
+
+### 手動（デベロッパーモード）
+
 1. このリポジトリをクローンまたはダウンロード
 2. Chrome で `chrome://extensions` を開く
 3. 右上の「デベロッパーモード」をオンにする
 4. 「パッケージ化されていない拡張機能を読み込む」をクリック
 5. `tab-history` フォルダを選択
+6. `chrome://extensions/shortcuts` で ⌘J / ⌘K（Windows / Linux は Ctrl+J / Ctrl+K）を割り当てる
+
+Chrome 本体の ⌘J（ダウンロード）・⌘K（検索）と衝突すると、インストール直後はショートカットが空欄のことがあります。
 
 ## ショートカットの変更
 
 Chrome のショートカットは `chrome://extensions/shortcuts` から変更できる。
+
+## プライバシー
+
+ページの URL・タイトル・内容は読みません。端末内にタブ ID だけを保存します。詳細は [PRIVACY.md](PRIVACY.md)。
 
 ## 仕組み
 

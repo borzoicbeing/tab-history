@@ -3,7 +3,8 @@
   "name": "Tab History",
   "version": "1.0.0",
   "description": "Navigate back and forward through your tab switching history with keyboard shortcuts.",
-  "permissions": ["tabs", "storage"],
+  "homepage_url": "https://github.com/borzoicbeing/tab-history",
+  "permissions": ["storage"],
   "background": {
     "service_worker": "background.js"
   },
