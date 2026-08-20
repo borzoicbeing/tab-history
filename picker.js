@@ -15,6 +15,13 @@ function hostFromUrl(url) {
   }
 }
 
+function applyState(state) {
+  items = state?.items || [];
+  selectedIndex = Number.isInteger(state?.selectedIndex) ? state.selectedIndex : items.length - 1;
+  currentIndex = selectedIndex;
+  render();
+}
+
 function render() {
   listEl.replaceChildren();
   emptyEl.hidden = items.length > 0;
@@ -75,39 +82,44 @@ function move(delta) {
   syncSelection();
 }
 
-function select(index = selectedIndex) {
+async function select(index = selectedIndex) {
   if (index < 0 || index >= items.length) return;
   if (isDemo) return;
-  port.postMessage({ type: "select", index });
+  try {
+    await chrome.runtime.sendMessage({ type: "select", index });
+  } catch {
+    port?.postMessage({ type: "select", index });
+  }
   window.close();
+}
+
+async function loadState() {
+  try {
+    const state = await chrome.runtime.sendMessage({ type: "getState" });
+    if (state) applyState(state);
+  } catch {}
 }
 
 function bindPort() {
   port = chrome.runtime.connect({ name: "picker" });
   port.onMessage.addListener((message) => {
-    if (message.type === "state") {
-      items = message.items || [];
-      selectedIndex = Number.isInteger(message.selectedIndex) ? message.selectedIndex : items.length - 1;
-      currentIndex = selectedIndex;
-      render();
-    } else if (message.type === "move") {
-      move(message.delta);
-    }
+    if (message.type === "state") applyState(message);
+    else if (message.type === "move") move(message.delta);
   });
   port.postMessage({ type: "ready" });
 }
 
 function loadDemo() {
-  items = [
-    { title: "Pull request #128 review", url: "https://github.com/borzoicbeing/tab-history", favIconUrl: "https://www.google.com/s2/favicons?domain=github.com&sz=32" },
-    { title: "仕様メモ / Tab switcher", url: "https://www.notion.so", favIconUrl: "https://www.google.com/s2/favicons?domain=notion.so&sz=32" },
-    { title: "Inbox (32)", url: "https://mail.google.com", favIconUrl: "https://www.google.com/s2/favicons?domain=mail.google.com&sz=32" },
-    { title: "Stack Overflow", url: "https://stackoverflow.com", favIconUrl: "https://www.google.com/s2/favicons?domain=stackoverflow.com&sz=32" },
-    { title: "カレンダー", url: "https://calendar.google.com", favIconUrl: "https://www.google.com/s2/favicons?domain=calendar.google.com&sz=32" },
-  ];
-  selectedIndex = 1;
-  currentIndex = 4;
-  render();
+  applyState({
+    selectedIndex: 1,
+    items: [
+      { title: "Pull request #128 review", url: "https://github.com/borzoicbeing/tab-history", favIconUrl: "https://www.google.com/s2/favicons?domain=github.com&sz=32" },
+      { title: "仕様メモ / Tab switcher", url: "https://www.notion.so", favIconUrl: "https://www.google.com/s2/favicons?domain=notion.so&sz=32" },
+      { title: "Inbox (32)", url: "https://mail.google.com", favIconUrl: "https://www.google.com/s2/favicons?domain=mail.google.com&sz=32" },
+      { title: "Stack Overflow", url: "https://stackoverflow.com", favIconUrl: "https://www.google.com/s2/favicons?domain=stackoverflow.com&sz=32" },
+      { title: "カレンダー", url: "https://calendar.google.com", favIconUrl: "https://www.google.com/s2/favicons?domain=calendar.google.com&sz=32" },
+    ],
+  });
 }
 
 document.addEventListener("keydown", (event) => {
@@ -150,6 +162,8 @@ async function showShortcutHint() {
 
 if (isDemo) loadDemo();
 else {
+  emptyEl.hidden = false;
   bindPort();
+  loadState();
   showShortcutHint();
 }

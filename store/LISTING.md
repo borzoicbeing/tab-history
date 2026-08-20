@@ -1,6 +1,6 @@
 # Chrome ウェブストア提出用メモ
 
-ダッシュボードにそのまま貼れる文面です。提出用 zip は `store/tab-history-1.1.1.zip`。
+ダッシュボードにそのまま貼れる文面です。提出用 zip は `store/tab-history-1.2.0.zip`。
 ストア画像を作り直すときは `python3 store/capture_shots.py`。
 
 公開 URL: https://chrome.google.com/webstore/devconsole  
@@ -9,7 +9,7 @@
 ## 1. パッケージ
 
 1. [デベロッパー ダッシュボード](https://chrome.google.com/webstore/devconsole) で「新しいアイテム」
-2. `store/tab-history-1.1.1.zip` をアップロード
+2. `store/tab-history-1.2.0.zip` をアップロード
 3. 以下を入力して下書き保存
 
 ## 2. Store listing
@@ -19,10 +19,10 @@
 **Name:** Tab History
 
 **Summary（短い説明 / 132文字以内）:**  
-一個前に見ていたタブ、どこ行った？ ⌥J で戻れる。迷子にならないタブ履歴。
+一個前に見ていたタブ、どこ行った？ ⌘J で戻れる。迷子にならないタブ履歴。
 
 English summary:  
-Lost the tab you were just looking at? Jump back with Alt+J. Tab history that doesn't get you lost.
+Lost the tab you were just looking at? Jump back with ⌘J. Tab history that doesn't get you lost.
 
 **Category:** Productivity
 
@@ -34,13 +34,13 @@ Lost the tab you were just looking at? Jump back with Alt+J. Tab history that do
 タブを切り替えた順番を覚えておきます。ブラウザの「戻る / 進む」と同じ感覚で、さっきまで見ていたタブにすぐ戻れます。履歴一覧から選ぶこともできます。
 
 ■ ショートカット
-• 戻る: ⌥J（Windows / Linux は Alt+J）
-• 進む: ⌥K（Alt+K）
-• 履歴一覧: ⌥⇧J（Alt+Shift+J）またはツールバーアイコン
+• 戻る: ⌘J（Windows / Linux は Ctrl+J）
+• 進む: ⌘K（Ctrl+K）
+• 履歴一覧: ⌘⇧,（Ctrl+Shift+,）またはツールバーアイコン
 
 一覧では J / K または矢印で上下、Enter でそのタブへ移動、Esc で閉じます。
 
-⌘J（ダウンロード）と ⌘K（検索）は Chrome 本体が使うため、デフォルトにはしていません。chrome://extensions/shortcuts でいつでも変更できます。
+既存インストールではショートカットが空欄のままになることがあります。そのときは一度削除して読み込み直すか、chrome://extensions/shortcuts で割り当ててください。
 
 ■ 動き
 • タブを切り替えるたびに履歴へ追加
@@ -60,13 +60,13 @@ Lost the tab you were just looking at? Not anymore.
 Tab History remembers the order you switched tabs. Jump back the same way you use Back / Forward in the browser, or pick from the history list.
 
 Shortcuts
-• Back: Alt+J (Option+J on Mac)
-• Forward: Alt+K
-• History list: Alt+Shift+J, or the toolbar icon
+• Back: ⌘J (Ctrl+J on Windows / Linux)
+• Forward: ⌘K (Ctrl+K)
+• History list: ⌘⇧, (Ctrl+Shift+,), or the toolbar icon
 
 In the list, use J / K or the arrow keys to move, Enter to switch, Esc to close.
 
-Chrome already uses Cmd+J (Downloads) and Cmd+K (Search), so those are not the defaults. Change shortcuts anytime at chrome://extensions/shortcuts.
+If shortcuts stay blank after an update, remove the extension and load it again, or set them at chrome://extensions/shortcuts.
 
 Behavior
 • Each tab switch is added to the history

@@ -4,6 +4,7 @@ let history = [];
 let pointer = -1;
 let navigating = false;
 let pickerPort = null;
+let pickerWindowId = null;
 
 async function saveState() {
   try {
@@ -157,6 +158,37 @@ async function getPickerState() {
   return { items, selectedIndex: pointer };
 }
 
+async function openPicker() {
+  if (pickerWindowId != null) {
+    try {
+      await chrome.windows.update(pickerWindowId, { focused: true });
+      return;
+    } catch {
+      pickerWindowId = null;
+    }
+  }
+
+  const current = await chrome.windows.getLastFocused({
+    windowTypes: ["normal"],
+  }).catch(() => null);
+
+  const width = 400;
+  const height = 560;
+  const left = Math.round((current?.left ?? 200) + ((current?.width ?? 1200) - width) / 2);
+  const top = Math.round((current?.top ?? 80) + ((current?.height ?? 800) - height) / 3);
+
+  const win = await chrome.windows.create({
+    url: chrome.runtime.getURL("picker.html"),
+    type: "popup",
+    focused: true,
+    width,
+    height,
+    left,
+    top,
+  });
+  pickerWindowId = win.id;
+}
+
 chrome.tabs.onActivated.addListener(async ({ tabId }) => {
   if (navigating) return;
   try {
@@ -172,9 +204,18 @@ chrome.tabs.onRemoved.addListener((tabId) => {
   removeTabFromHistory(tabId);
 });
 
+chrome.windows.onRemoved.addListener((id) => {
+  if (id === pickerWindowId) pickerWindowId = null;
+});
+
+chrome.action.onClicked.addListener(() => {
+  openPicker();
+});
+
 chrome.commands.onCommand.addListener((command) => {
   if (command === "go-back") goBack();
   else if (command === "go-forward") goForward();
+  else if (command === "show-picker") openPicker();
 });
 
 chrome.runtime.onConnect.addListener((port) => {
@@ -183,7 +224,11 @@ chrome.runtime.onConnect.addListener((port) => {
 
   port.onMessage.addListener(async (message) => {
     if (message.type === "ready") {
-      port.postMessage({ type: "state", ...(await getPickerState()) });
+      try {
+        port.postMessage({ type: "state", ...(await getPickerState()) });
+      } catch (error) {
+        port.postMessage({ type: "state", items: [], selectedIndex: -1 });
+      }
     } else if (message.type === "select") {
       await selectHistoryIndex(message.index);
     }
@@ -192,6 +237,20 @@ chrome.runtime.onConnect.addListener((port) => {
   port.onDisconnect.addListener(() => {
     if (pickerPort === port) pickerPort = null;
   });
+});
+
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  if (message.type === "getState") {
+    getPickerState().then(sendResponse).catch(() => {
+      sendResponse({ items: [], selectedIndex: -1 });
+    });
+    return true;
+  }
+  if (message.type === "select") {
+    selectHistoryIndex(message.index).then(sendResponse);
+    return true;
+  }
+  return false;
 });
 
 async function missingCommandNames() {

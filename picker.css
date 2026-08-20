@@ -17,11 +17,12 @@
 html,
 body {
   margin: 0;
-  width: 360px;
-  max-height: 520px;
+  width: 100%;
+  min-width: 320px;
+  max-height: 560px;
   background: var(--bg);
   color: var(--ink);
-  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 13px/1.45 "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 header {
