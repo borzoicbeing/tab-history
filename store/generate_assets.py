@@ -100,8 +100,8 @@ def screenshot_1():
     sub_cjk = ImageFont.truetype(str(JA), 28)
     draw_mixed(d, (160, 262), "タブの切り替え履歴を、ショートカットで前後に移動", sub_latin, sub_cjk, INK)
 
-    draw_key(d, (160, 360), "⌘ J", 220, 110, font(JB_BOLD, 40))
-    draw_key(d, (410, 360), "⌘ K", 220, 110, font(JB_BOLD, 40))
+    draw_key(d, (160, 360), "⌥ J", 220, 110, font(JB_BOLD, 40))
+    draw_key(d, (410, 360), "⌥ K", 220, 110, font(JB_BOLD, 40))
 
     label = ImageFont.truetype(str(JA), 26)
     d.text((228, 490), "戻る", font=label, fill=MUTED)
@@ -109,7 +109,7 @@ def screenshot_1():
 
     note_latin = font(INTER_MED, 22)
     note_cjk = ImageFont.truetype(str(JA), 22)
-    draw_mixed(d, (160, 580), "Windows / Linux は  Ctrl+J  /  Ctrl+K", note_latin, note_cjk, MUTED)
+    draw_mixed(d, (160, 580), "Windows / Linux は  Alt+J  /  Alt+K", note_latin, note_cjk, MUTED)
     draw_mixed(d, (160, 624), "ブラウザの「戻る / 進む」と同じ感覚で、タブをたどります。", note_latin, note_cjk, MUTED)
     return im.convert("RGB")
 
@@ -158,7 +158,7 @@ def screenshot_2():
         if i < len(items) - 1:
             d.text((x - 28, 538), "→", font=font(INTER_BOLD, 28), fill=BLUE)
 
-    draw_mixed(d, (160, 630), "⌘J でひとつ前へ。手動で別タブへ移ると、先の履歴は消えます。", body_latin, body_cjk, INK)
+    draw_mixed(d, (160, 630), "⌥J でひとつ前へ。手動で別タブへ移ると、先の履歴は消えます。", body_latin, body_cjk, INK)
     return im.convert("RGB")
 
 
@@ -172,7 +172,7 @@ def screenshot_3():
     draw_mixed(d, (160, 132), "端末の中だけで動きます", heading_latin, heading_cjk, NAVY)
 
     points = [
-        ("ページの URL・タイトル・内容は読みません", "No tabs permission"),
+        ("タイトルと URL は一覧表示のためだけに読む", "Local only"),
         ("保存するのはタブ ID だけ", "chrome.storage.session"),
         ("サーバー送信なし / 解析なし", "No network access"),
         ("ブラウザを終了すると履歴は消えます", "Session only"),
@@ -221,8 +221,8 @@ def promo_small():
 
     d.rounded_rectangle((28, 168, 206, 236), 14, fill=WHITE)
     d.rounded_rectangle((226, 168, 404, 236), 14, fill=WHITE)
-    d.text((62, 184), "⌘ J", font=font(JB_BOLD, 28), fill=NAVY)
-    d.text((260, 184), "⌘ K", font=font(JB_BOLD, 28), fill=NAVY)
+    d.text((62, 184), "⌥ J", font=font(JB_BOLD, 28), fill=NAVY)
+    d.text((260, 184), "⌥ K", font=font(JB_BOLD, 28), fill=NAVY)
     return im.convert("RGB")
 
 
@@ -244,7 +244,7 @@ def promo_marquee():
     draw_mixed(
         d,
         (248, 220),
-        "タブの切り替え履歴を、⌘J / ⌘K で行き来",
+        "タブの切り替え履歴を、⌥J / ⌥K で行き来",
         font(INTER_MED, 32),
         ImageFont.truetype(str(JA), 32),
         (232, 242, 252),
@@ -252,11 +252,43 @@ def promo_marquee():
 
     d.rounded_rectangle((80, 360, 300, 468), 20, fill=WHITE)
     d.rounded_rectangle((328, 360, 548, 468), 20, fill=WHITE)
-    d.text((128, 390), "⌘ J", font=font(JB_BOLD, 36), fill=NAVY)
-    d.text((376, 390), "⌘ K", font=font(JB_BOLD, 36), fill=NAVY)
+    d.text((128, 390), "⌥ J", font=font(JB_BOLD, 36), fill=NAVY)
+    d.text((376, 390), "⌥ K", font=font(JB_BOLD, 36), fill=NAVY)
     caption = ImageFont.truetype(str(JA), 22)
     d.text((80, 488), "戻る", font=caption, fill=(232, 242, 252))
     d.text((328, 488), "進む", font=caption, fill=(232, 242, 252))
+    return im.convert("RGB")
+
+
+def screenshot_4():
+    im = Image.new("RGBA", (1280, 800), BG + (255,))
+    card_shadow(im, (80, 70, 1200, 730), 32)
+    d = ImageDraw.Draw(im)
+
+    heading_latin = font(INTER_SEMI, 36)
+    heading_cjk = ImageFont.truetype(str(JA), 36)
+    draw_mixed(d, (160, 120), "履歴一覧から選ぶこともできます", heading_latin, heading_cjk, NAVY)
+
+    rounded_rect(d, (280, 200, 1000, 600), 22, WHITE, KEY_BORDER, 2)
+    rows = [
+        ("Docs", "docs.google.com", False),
+        ("GitHub", "github.com", True),
+        ("メール", "mail.google.com", False),
+        ("カレンダー", "calendar.google.com", False),
+    ]
+    y = 230
+    body_latin = font(INTER_SEMI, 22)
+    body_cjk = ImageFont.truetype(str(JA), 22)
+    host_f = font(INTER_REG, 16)
+    for title, host, selected in rows:
+        if selected:
+            rounded_rect(d, (304, y - 10, 976, y + 62), 14, (228, 240, 251), (189, 212, 236), 1)
+        draw_mixed(d, (328, y), title, body_latin, body_cjk, NAVY)
+        d.text((328, y + 28), host, font=host_f, fill=MUTED)
+        y += 78
+
+    hint = ImageFont.truetype(str(JA), 20)
+    draw_mixed(d, (160, 640), "⌥⇧J で開く。J / K で上下、Enter で移動。", font(INTER_MED, 20), hint, MUTED)
     return im.convert("RGB")
 
 
@@ -272,6 +304,7 @@ def main():
     screenshot_1().save(OUT / "screenshot-1.png", "PNG")
     screenshot_2().save(OUT / "screenshot-2.png", "PNG")
     screenshot_3().save(OUT / "screenshot-3.png", "PNG")
+    screenshot_4().save(OUT / "screenshot-4.png", "PNG")
     promo_small().save(OUT / "promo-small.png", "PNG")
     promo_marquee().save(OUT / "promo-marquee.png", "PNG")
     print(f"Wrote assets to {OUT}")

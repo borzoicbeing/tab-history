@@ -1,6 +1,6 @@
 # Chrome ウェブストア提出用メモ
 
-ダッシュボードにそのまま貼れる文面です。提出用 zip は `store/tab-history-1.0.0.zip`。
+ダッシュボードにそのまま貼れる文面です。提出用 zip は `store/tab-history-1.1.0.zip`。
 
 公開 URL: https://chrome.google.com/webstore/devconsole  
 料金: デベロッパー登録 $5（初回のみ）
@@ -8,7 +8,7 @@
 ## 1. パッケージ
 
 1. [デベロッパー ダッシュボード](https://chrome.google.com/webstore/devconsole) で「新しいアイテム」
-2. `store/tab-history-1.0.0.zip` をアップロード
+2. `store/tab-history-1.1.0.zip` をアップロード
 3. 以下を入力して下書き保存
 
 ## 2. Store listing
@@ -18,25 +18,26 @@
 **Name:** Tab History
 
 **Summary（短い説明 / 132文字以内）:**  
-タブの切り替え履歴をショートカットで前後に移動。⌘J / ⌘K（Windows は Ctrl+J / Ctrl+K）。
+タブの切り替え履歴を ⌥J / ⌥K で前後に移動。⌥⇧J で一覧から選べます。
 
 English summary:  
-Navigate back and forward through your tab switching history with ⌘J / ⌘K (Ctrl+J / Ctrl+K on Windows).
+Move back and forward through tab history with Alt+J / Alt+K. Open the list with Alt+Shift+J.
 
 **Category:** Productivity
 
 **Detailed description（日本語）:**
 
 ```
-タブの切り替え履歴を、キーボードショートカットで前後に移動できます。ブラウザの「戻る / 進む」と同じ感覚です。
+タブの切り替え履歴を、キーボードショートカットで前後に移動できます。ブラウザの「戻る / 進む」と同じ感覚です。履歴一覧から選ぶこともできます。
 
-■ 使い方
-1. 拡張機能をインストールする
-2. chrome://extensions/shortcuts を開く
-3. 「前のタブに戻る」に ⌘J（Windows / Linux は Ctrl+J）、「次のタブに進む」に ⌘K（Ctrl+K）を割り当てる
-4. タブを切り替えたあと、ショートカットで履歴をたどる
+■ ショートカット
+• 戻る: ⌥J（Windows / Linux は Alt+J）
+• 進む: ⌥K（Alt+K）
+• 履歴一覧: ⌥⇧J（Alt+Shift+J）またはツールバーアイコン
 
-Chrome 本体が ⌘J（ダウンロード）と ⌘K（検索）を使っている場合、インストール時にショートカットが空欄のままになることがあります。そのときは上記の shortcuts 画面で割り当ててください。既存の割り当てはいつでも変更できます。
+一覧では J / K または矢印で上下、Enter でそのタブへ移動、Esc で閉じます。
+
+⌘J（ダウンロード）と ⌘K（検索）は Chrome 本体が使うため、デフォルトにはしていません。chrome://extensions/shortcuts でいつでも変更できます。
 
 ■ 動き
 • タブを切り替えるたびに履歴へ追加
@@ -45,21 +46,22 @@ Chrome 本体が ⌘J（ダウンロード）と ⌘K（検索）を使ってい
 • 履歴は最大 100 件、ブラウザを終了すると消える
 
 ■ プライバシー
-ページの URL・タイトル・内容は読みません。端末内にタブ ID だけを保存し、外部へは送信しません。
+履歴一覧を出すために、開いているタブのタイトルと URL を端末内だけで読みます。外部へは送信しません。
 ```
 
 **Detailed description（English, optional locale）:**
 
 ```
-Move back and forward through the tabs you recently switched to. Same idea as the browser Back / Forward buttons, but for tabs.
+Move back and forward through the tabs you recently switched to. Same idea as the browser Back / Forward buttons, but for tabs. You can also pick from a history list.
 
-How to use
-1. Install the extension
-2. Open chrome://extensions/shortcuts
-3. Assign Back to ⌘J (Ctrl+J on Windows / Linux) and Forward to ⌘K (Ctrl+K)
-4. Switch tabs as usual, then use the shortcuts to walk the history
+Shortcuts
+• Back: Alt+J (Option+J on Mac)
+• Forward: Alt+K
+• History list: Alt+Shift+J, or the toolbar icon
 
-Chrome already uses ⌘J (Downloads) and ⌘K (Search) on Mac, so the suggested shortcuts may be left blank after install. Set them on the shortcuts page. You can change them anytime.
+In the list, use J / K or the arrow keys to move, Enter to switch, Esc to close.
+
+Chrome already uses Cmd+J (Downloads) and Cmd+K (Search), so those are not the defaults. Change shortcuts anytime at chrome://extensions/shortcuts.
 
 Behavior
 • Each tab switch is added to the history
@@ -68,7 +70,7 @@ Behavior
 • History keeps up to 100 entries and is cleared when the browser session ends
 
 Privacy
-Tab History does not read page URLs, titles, or content. Only tab IDs stay on your device. Nothing is sent to a server.
+Tab titles and URLs are read only on your device so the picker can show them. Nothing is sent to a server.
 ```
 
 ## 3. Graphic assets
@@ -79,6 +81,7 @@ Tab History does not read page URLs, titles, or content. Only tab IDs stay on yo
 | Screenshot 1 | `store/assets/screenshot-1.png` | 1280×800 |
 | Screenshot 2 | `store/assets/screenshot-2.png` | 1280×800 |
 | Screenshot 3 | `store/assets/screenshot-3.png` | 1280×800 |
+| Screenshot 4 | `store/assets/screenshot-4.png` | 1280×800 |
 | Small promo tile | `store/assets/promo-small.png` | 440×280 |
 | Marquee (任意) | `store/assets/promo-marquee.png` | 1400×560 |
 
@@ -92,19 +95,20 @@ Tab History does not read page URLs, titles, or content. Only tab IDs stay on yo
 ## 5. Privacy practices
 
 **Single purpose:**  
-Let users move back and forward through the tabs they recently switched to using keyboard shortcuts.
-
-（日本語で書く場合）最近切り替えたタブの履歴を、キーボードショートカットで前後に移動できるようにする。
+Let users move back and forward through the tabs they recently switched to using keyboard shortcuts or a history picker.
 
 **Permission justification — storage:**  
 Keeps the in-memory tab-ID history available if Chrome restarts the extension service worker. Only numeric tab IDs are stored, locally, in chrome.storage.session. They are cleared when the browser session ends.
+
+**Permission justification — tabs:**  
+Needed to switch to a tab in the history and to show that tab's title, URL, and favicon in the history picker. Tab History does not send this data off the device.
 
 **Remote code:**  
 No, I am not using remote code.
 
 **Data usage checkboxes:**  
-すべて未チェック（ユーザーデータは収集しない）。  
-タブ ID は Chrome 内部の識別子であり、URL・タイトル・閲覧履歴は扱わない。
+履歴一覧表示のため、タブのタイトル / URL を端末内で扱う。外部送信はしない。  
+「Web browsing activity」相当を端末内利用として開示する。送信・販売はしない。
 
 認定チェック:
 - Not sold or transferred to third parties
@@ -121,5 +125,4 @@ https://github.com/borzoicbeing/tab-history/blob/main/PRIVACY.md
 
 ## 7. 公開
 
-「審査のため送信」→ 通常数時間〜数日。  
-⌘J / ⌘K は Chrome 本体ショートカットと衝突することがあるので、ストア説明の shortcuts 案内は消さないこと。
+「審査のため送信」→ 通常数時間〜数日。

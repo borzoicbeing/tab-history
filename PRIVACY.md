@@ -6,9 +6,11 @@ Tab History is a Chrome extension that lets you move back and forward through th
 
 ## What data is handled
 
-Tab History stores only Chrome tab IDs (internal numeric identifiers) so it can restore your place in the tab-switching history.
+Tab History stores Chrome tab IDs (internal numeric identifiers) so it can restore your place in the tab-switching history.
 
-It does **not** read, store, or transmit:
+When you open the history picker, it also reads the title, URL, and favicon of those tabs so the list can show which site each entry is. This happens only on your device.
+
+It does **not** transmit:
 
 - page URLs, titles, or content
 - browsing history
@@ -18,7 +20,9 @@ It does **not** read, store, or transmit:
 
 ## Where data is stored
 
-Tab IDs are kept locally in `chrome.storage.session` on your device. This storage is cleared when the browser session ends, or when the extension is disabled, reloaded, or updated.
+Tab IDs are kept locally in `chrome.storage.session` on your device. Titles and URLs are read on demand to render the picker and are not written to long-term storage.
+
+Session storage is cleared when the browser session ends, or when the extension is disabled, reloaded, or updated.
 
 Nothing is sent to a server. The extension has no network access.
 
@@ -28,9 +32,8 @@ Tab History does not sell, share, or transfer data to third parties.
 
 ## Permissions
 
-- **storage** — used only to keep the local tab-ID history available if Chrome restarts the extension's background worker.
-
-The extension does not request the `tabs` permission and cannot read page URLs or titles.
+- **storage** — keep the local tab-ID history available if Chrome restarts the extension's background worker.
+- **tabs** — read tab titles, URLs, and favicons to display the history picker. Tab IDs are also used to switch to a selected tab.
 
 ## Contact
 
@@ -46,19 +49,23 @@ Tab History は、最近切り替えたタブの履歴をショートカット�
 
 ## 取り扱うデータ
 
-タブ切り替え履歴を復元するため、Chrome のタブ ID（内部的な数値）のみを保存します。
+タブ切り替え履歴を復元するため、Chrome のタブ ID（内部的な数値）を保存します。
 
-次の情報は読み取り・保存・送信しません。
+履歴一覧を開いたときは、各タブのタイトル・URL・ファビコンを端末内で読み、リストに表示します。
+
+次の情報は外部へ送信しません。
 
 - ページの URL、タイトル、内容
 - 閲覧履歴
 - Cookie、パスワード、フォーム入力
 - 個人情報
-- アクセス解析や利用状況の送信
+- アクセス解析や利用状況
 
 ## 保存場所
 
-タブ ID は端末内の `chrome.storage.session` にだけ保存されます。ブラウザを終了したとき、または拡張機能を無効化・再読み込み・更新したときに消去されます。
+タブ ID は端末内の `chrome.storage.session` にだけ保存されます。タイトルと URL は一覧表示のときだけ読み、長期保存はしません。
+
+ブラウザを終了したとき、または拡張機能を無効化・再読み込み・更新したときにセッション保存は消去されます。
 
 サーバーへの送信はありません。この拡張機能はネットワーク通信を行いません。
 
@@ -68,9 +75,8 @@ Tab History は、最近切り替えたタブの履歴をショートカット�
 
 ## 権限
 
-- **storage** — Chrome がバックグラウンド処理を再起動しても、端末内のタブ ID 履歴を保持するためだけに使います。
-
-`tabs` 権限は要求せず、ページの URL やタイトルは読めません。
+- **storage** — Chrome がバックグラウンド処理を再起動しても、端末内のタブ ID 履歴を保持するため。
+- **tabs** — 履歴一覧にタイトル・URL・ファビコンを出すため。選択したタブへの移動にも使います。
 
 ## 問い合わせ
 

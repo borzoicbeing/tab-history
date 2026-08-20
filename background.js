@@ -3,8 +3,7 @@ const MAX_HISTORY = 100;
 let history = [];
 let pointer = -1;
 let navigating = false;
-
-console.log("[TabHistory] Service Worker started");
+let pickerPort = null;
 
 async function saveState() {
   try {
@@ -18,9 +17,12 @@ async function restoreState() {
     if (result?.state) {
       history = result.state.history;
       pointer = result.state.pointer;
-      console.log("[TabHistory] State restored:", { history, pointer });
     }
   } catch {}
+}
+
+function isOwnUrl(url = "") {
+  return url.startsWith(`chrome-extension://${chrome.runtime.id}/`);
 }
 
 function addToHistory(tabId) {
@@ -38,19 +40,15 @@ function addToHistory(tabId) {
 
   pointer = history.length - 1;
   saveState();
-  console.log("[TabHistory] Added tab:", tabId, "| history:", [...history], "| pointer:", pointer);
 }
 
 async function navigateTo(tabId) {
-  console.log("[TabHistory] Navigating to tab:", tabId);
   navigating = true;
   try {
     await chrome.tabs.update(tabId, { active: true });
     const tab = await chrome.tabs.get(tabId);
     await chrome.windows.update(tab.windowId, { focused: true });
-    console.log("[TabHistory] Navigation success:", tabId);
   } catch (e) {
-    console.warn("[TabHistory] Navigation failed:", tabId, e.message);
     removeTabFromHistory(tabId);
     navigating = false;
     return false;
@@ -60,30 +58,37 @@ async function navigateTo(tabId) {
 }
 
 function removeTabFromHistory(tabId) {
-  const indices = [];
-  for (let i = history.length - 1; i >= 0; i--) {
-    if (history[i] === tabId) indices.push(i);
-  }
-
-  for (const idx of indices) {
-    history.splice(idx, 1);
-    if (pointer >= idx && pointer > 0) pointer--;
-  }
-
-  if (pointer >= history.length) pointer = history.length - 1;
-  if (pointer < 0 && history.length > 0) pointer = 0;
+  const currentId = history[pointer];
+  history = history.filter((id) => id !== tabId);
+  pointer = history.lastIndexOf(currentId);
+  if (pointer < 0) pointer = history.length - 1;
   saveState();
-  if (indices.length > 0) {
-    console.log("[TabHistory] Removed tab:", tabId, "| history:", [...history], "| pointer:", pointer);
+}
+
+async function compactHistory() {
+  const currentId = history[pointer];
+  const next = [];
+
+  for (const id of history) {
+    try {
+      const tab = await chrome.tabs.get(id);
+      if (isOwnUrl(tab.url)) continue;
+      next.push(id);
+    } catch {}
   }
+
+  history = next;
+  pointer = history.lastIndexOf(currentId);
+  if (pointer < 0) pointer = history.length - 1;
+  await saveState();
 }
 
 async function goBack() {
-  console.log("[TabHistory] goBack called | pointer:", pointer, "| history length:", history.length);
-  if (pointer <= 0) {
-    console.log("[TabHistory] goBack: already at start, nothing to do");
+  if (pickerPort) {
+    pickerPort.postMessage({ type: "move", delta: -1 });
     return;
   }
+  if (pointer <= 0) return;
 
   let target = pointer - 1;
   while (target >= 0) {
@@ -91,20 +96,18 @@ async function goBack() {
     if (success) {
       pointer = target;
       saveState();
-      console.log("[TabHistory] goBack: moved to pointer:", pointer);
       return;
     }
     target--;
   }
-  console.log("[TabHistory] goBack: no valid tab found");
 }
 
 async function goForward() {
-  console.log("[TabHistory] goForward called | pointer:", pointer, "| history length:", history.length);
-  if (pointer >= history.length - 1) {
-    console.log("[TabHistory] goForward: already at end, nothing to do");
+  if (pickerPort) {
+    pickerPort.postMessage({ type: "move", delta: 1 });
     return;
   }
+  if (pointer >= history.length - 1) return;
 
   let target = pointer + 1;
   while (target < history.length) {
@@ -112,20 +115,56 @@ async function goForward() {
     if (success) {
       pointer = target;
       saveState();
-      console.log("[TabHistory] goForward: moved to pointer:", pointer);
       return;
     }
     target++;
   }
-  console.log("[TabHistory] goForward: no valid tab found");
 }
 
-chrome.tabs.onActivated.addListener(({ tabId }) => {
-  if (navigating) {
-    console.log("[TabHistory] onActivated skipped (navigating):", tabId);
+async function selectHistoryIndex(index) {
+  if (index < 0 || index >= history.length) return false;
+  const success = await navigateTo(history[index]);
+  if (success) {
+    pointer = index;
+    saveState();
+  }
+  return success;
+}
+
+async function getPickerState() {
+  await compactHistory();
+
+  const items = [];
+  for (const id of history) {
+    try {
+      const tab = await chrome.tabs.get(id);
+      items.push({
+        tabId: tab.id,
+        title: tab.title || tab.url || `Tab ${tab.id}`,
+        url: tab.url || "",
+        favIconUrl: tab.favIconUrl || "",
+      });
+    } catch {
+      items.push({
+        tabId: id,
+        title: "Closed tab",
+        url: "",
+        favIconUrl: "",
+      });
+    }
+  }
+
+  return { items, selectedIndex: pointer };
+}
+
+chrome.tabs.onActivated.addListener(async ({ tabId }) => {
+  if (navigating) return;
+  try {
+    const tab = await chrome.tabs.get(tabId);
+    if (isOwnUrl(tab.url)) return;
+  } catch {
     return;
   }
-  console.log("[TabHistory] onActivated:", tabId);
   addToHistory(tabId);
 });
 
@@ -134,17 +173,28 @@ chrome.tabs.onRemoved.addListener((tabId) => {
 });
 
 chrome.commands.onCommand.addListener((command) => {
-  console.log("[TabHistory] Command received:", command);
   if (command === "go-back") goBack();
   else if (command === "go-forward") goForward();
 });
 
-console.log("[TabHistory] Listeners registered");
+chrome.runtime.onConnect.addListener((port) => {
+  if (port.name !== "picker") return;
+  pickerPort = port;
+
+  port.onMessage.addListener(async (message) => {
+    if (message.type === "ready") {
+      port.postMessage({ type: "state", ...(await getPickerState()) });
+    } else if (message.type === "select") {
+      await selectHistoryIndex(message.index);
+    }
+  });
+
+  port.onDisconnect.addListener(() => {
+    if (pickerPort === port) pickerPort = null;
+  });
+});
 
 restoreState().then(async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (tab) {
-    console.log("[TabHistory] Initial tab:", tab.id);
-    addToHistory(tab.id);
-  }
+  if (tab && !isOwnUrl(tab.url)) addToHistory(tab.id);
 });

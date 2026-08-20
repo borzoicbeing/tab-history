@@ -8,7 +8,15 @@ out="${root}/store/tab-history-${version}.zip"
 rm -f "$out"
 (
   cd "$root"
-  zip -X -r "$out" manifest.json background.js icons/icon16.png icons/icon48.png icons/icon128.png
+  zip -X -r "$out" \
+    manifest.json \
+    background.js \
+    picker.html \
+    picker.css \
+    picker.js \
+    icons/icon16.png \
+    icons/icon48.png \
+    icons/icon128.png
 )
 
 echo "Wrote $out"

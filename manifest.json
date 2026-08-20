@@ -1,27 +1,43 @@
 {
   "manifest_version": 3,
   "name": "Tab History",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Navigate back and forward through your tab switching history with keyboard shortcuts.",
   "homepage_url": "https://github.com/borzoicbeing/tab-history",
-  "permissions": ["storage"],
+  "permissions": ["tabs", "storage"],
   "background": {
     "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Tab History",
+    "default_popup": "picker.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
   "commands": {
     "go-back": {
       "suggested_key": {
-        "default": "Ctrl+J",
-        "mac": "Ctrl+J"
+        "default": "Alt+J",
+        "mac": "Alt+J"
       },
       "description": "Go back to previous tab in history"
     },
     "go-forward": {
       "suggested_key": {
-        "default": "Ctrl+K",
-        "mac": "Ctrl+K"
+        "default": "Alt+K",
+        "mac": "Alt+K"
       },
       "description": "Go forward to next tab in history"
+    },
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+J",
+        "mac": "Alt+Shift+J"
+      },
+      "description": "Show tab history picker"
     }
   },
   "icons": {
