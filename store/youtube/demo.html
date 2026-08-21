@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>Tab History — 使い方</title>
+  <style>
+    @font-face { font-family: Inter; src: url("fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; }
+    @font-face { font-family: Inter; src: url("fonts/Inter-Medium.ttf") format("truetype"); font-weight: 500; }
+    @font-face { font-family: Inter; src: url("fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; }
+    @font-face { font-family: Inter; src: url("fonts/Inter-Bold.ttf") format("truetype"); font-weight: 700; }
+    @font-face { font-family: JB; src: url("fonts/JetBrainsMono-Bold.ttf") format("truetype"); font-weight: 700; }
+    @font-face { font-family: NotoJP; src: url("fonts/NotoSansJP-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: NotoJP; src: url("fonts/NotoSansJP-600.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: NotoJP; src: url("fonts/NotoSansJP-700.woff2") format("woff2"); font-weight: 700; }
+
+    :root {
+      --blue: #4a90d9;
+      --navy: #1c314e;
+      --ink: #223040;
+      --muted: #5c6e82;
+      --line: #d6e0ea;
+      --bg: #e8f0f7;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #4a90d9;
+      color: var(--ink);
+      font-family: Inter, NotoJP, "WenQuanYi Micro Hei", sans-serif;
+    }
+
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .45s ease;
+    }
+    .scene.on { opacity: 1; }
+
+    .title-bg, .recap-bg, .outro-bg {
+      background:
+        radial-gradient(ellipse 700px 560px at 18% 20%, rgba(255,255,255,.22), transparent 60%),
+        radial-gradient(ellipse 780px 620px at 88% 80%, rgba(20,70,130,.28), transparent 62%),
+        #4a90d9;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .brand-row img { width: 96px; height: 96px; border-radius: 22px; background: #fff; }
+    .brand-row h1 {
+      margin: 0;
+      font-size: 64px;
+      letter-spacing: -0.03em;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    #title { display: flex; align-items: center; justify-content: center; }
+    .title-inner { width: 1240px; }
+    .title-inner .line1 {
+      margin: 36px 0 8px;
+      font-family: NotoJP, Inter, sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.45;
+    }
+    .title-inner .line2 {
+      margin: 0 0 48px;
+      font-family: NotoJP, Inter, sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: #e6f1fb;
+    }
+    .keys { display: flex; gap: 20px; }
+    .keycap {
+      min-width: 220px;
+      height: 96px;
+      border-radius: 18px;
+      background: #fff;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: JB, ui-monospace, monospace;
+      font-size: 40px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(20,40,70,.16);
+    }
+    .key-wrap span {
+      display: block;
+      margin-top: 12px;
+      text-align: center;
+      color: #e6f1fb;
+      font-family: NotoJP, sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    #problem, #demo {
+      background: var(--bg);
+    }
+
+    .browser {
+      position: absolute;
+      left: 140px;
+      top: 78px;
+      width: 1640px;
+      height: 820px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 28px 70px rgba(20,40,70,.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .chrome {
+      background: #e7eef5;
+      border-bottom: 1px solid #d3deea;
+    }
+    .traffic {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px 0;
+    }
+    .traffic i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+    .traffic .r { background: #ff5f57; }
+    .traffic .y { background: #febc2e; }
+    .traffic .g { background: #28c840; }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 16px 0;
+    }
+    .tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 240px;
+      padding: 8px 14px;
+      border-radius: 10px 10px 0 0;
+      color: var(--muted);
+      background: transparent;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .tab.on {
+      background: #fff;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .favicon {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      flex: none;
+    }
+    .omnibox {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 16px 10px;
+      padding: 8px 14px;
+      background: #fff;
+      border: 1px solid #d6e0ea;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .lock {
+      width: 12px; height: 12px; border: 2px solid #7b8ea3; border-radius: 3px 3px 0 0;
+      position: relative;
+    }
+    .lock:after {
+      content: "";
+      position: absolute;
+      left: -2px; top: 6px;
+      width: 12px; height: 8px;
+      background: #7b8ea3;
+      border-radius: 1px;
+    }
+    .page { flex: 1; position: relative; background: #f7fafc; }
+    .page-inner {
+      position: absolute;
+      inset: 0;
+      padding: 48px 64px;
+      opacity: 0;
+      transition: opacity .28s ease;
+    }
+    .page-inner.on { opacity: 1; }
+    .page-inner h2 {
+      margin: 0 0 12px;
+      font-size: 36px;
+      color: var(--navy);
+    }
+    .page-inner p {
+      margin: 0 0 28px;
+      font-size: 20px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-family: NotoJP, Inter, sans-serif;
+    }
+    .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #e4f0fb;
+      color: #2b5f96;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .mail-row, .cal-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid #e4ebf2;
+      font-size: 18px;
+    }
+    .mail-row b { min-width: 160px; color: var(--navy); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+
+    .lost-mark {
+      position: absolute;
+      right: 80px;
+      top: 120px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      font-weight: 700;
+      box-shadow: 0 16px 40px rgba(20,40,70,.16);
+      opacity: 0;
+      transform: scale(.9);
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .lost-mark.on { opacity: 1; transform: scale(1); }
+
+    .picker {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 32, 48, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .28s ease;
+    }
+    .picker.on { opacity: 1; }
+    .panel {
+      width: 400px;
+      background: #f4f8fb;
+      border-radius: 16px;
+      box-shadow: 0 18px 50px rgba(20, 40, 70, 0.28);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px 10px;
+      background: #fff;
+      border-bottom: 1px solid #d6e0ea;
+    }
+    .panel header img { width: 28px; height: 28px; }
+    .panel header h3 { margin: 0; font-size: 14px; color: var(--navy); }
+    .panel header p { margin: 0; color: var(--muted); font-size: 11px; font-family: NotoJP, sans-serif; }
+    #plist { list-style: none; margin: 0; padding: 6px; }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+    .item.selected { background: #e4f0fb; box-shadow: inset 0 0 0 1px #bdd4ec; }
+    .item .title { font-weight: 600; font-size: 13px; }
+    .item .title .now {
+      margin-left: 6px;
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 700;
+      font-family: NotoJP, sans-serif;
+    }
+    .item .host { color: var(--muted); font-size: 11px; }
+    .panel footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 8px 14px 12px;
+      color: var(--muted);
+      background: #fff;
+      border-top: 1px solid #d6e0ea;
+      font-size: 11px;
+      font-family: NotoJP, sans-serif;
+    }
+    kbd {
+      display: inline-block;
+      min-width: 1.4em;
+      padding: 1px 5px;
+      border: 1px solid #d6e0ea;
+      border-radius: 4px;
+      background: #f4f8fb;
+      font: 11px/1.4 JB, ui-monospace, monospace;
+    }
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 36px;
+      transform: translateX(-50%) translateY(12px);
+      min-width: 220px;
+      height: 84px;
+      padding: 0 36px;
+      border-radius: 18px;
+      background: #fff;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: JB, ui-monospace, monospace;
+      font-size: 36px;
+      font-weight: 700;
+      box-shadow: 0 16px 40px rgba(20,40,70,.22);
+      opacity: 0;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 5;
+    }
+    .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    #caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 28px;
+      text-align: center;
+      font-family: NotoJP, Inter, sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 16px rgba(20,40,70,.35);
+      opacity: 0;
+      transition: opacity .3s ease;
+      pointer-events: none;
+    }
+    #caption.on { opacity: 1; }
+    #caption.dark { color: var(--navy); text-shadow: none; }
+
+    #recap { display: flex; align-items: center; justify-content: center; }
+    .recap-inner { width: 1320px; }
+    .recap-inner h2 {
+      margin: 0 0 48px;
+      color: #fff;
+      font-family: NotoJP, sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+    }
+    .recap-grid { display: flex; gap: 28px; }
+    .recap-card {
+      flex: 1;
+      background: #fff;
+      border-radius: 24px;
+      padding: 36px 32px 32px;
+      box-shadow: 0 16px 40px rgba(20,40,70,.16);
+    }
+    .recap-card .cap {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #d6e0ea;
+      border-radius: 16px;
+      background: #f8fafc;
+      font-family: JB, ui-monospace, monospace;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .recap-card h3 {
+      margin: 22px 0 8px;
+      font-family: NotoJP, sans-serif;
+      font-size: 28px;
+      color: var(--navy);
+    }
+    .recap-card p {
+      margin: 0;
+      font-family: NotoJP, sans-serif;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    #outro { display: flex; align-items: center; justify-content: center; }
+    .outro-inner { text-align: center; color: #fff; }
+    .outro-inner img {
+      width: 120px; height: 120px; border-radius: 28px; background: #fff; margin-bottom: 22px;
+    }
+    .outro-inner h2 { margin: 0 0 10px; font-size: 64px; letter-spacing: -0.03em; }
+    .outro-inner p {
+      margin: 0 0 28px;
+      font-family: NotoJP, sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: #e6f1fb;
+    }
+    .store-pill {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--navy);
+      font-family: NotoJP, Inter, sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <section id="title" class="scene title-bg on">
+      <div class="title-inner">
+        <div class="brand-row">
+          <img src="../../icons/icon128.png" alt="">
+          <h1>Tab History</h1>
+        </div>
+        <p class="line1">一個前に見ていたタブ、どこ行った？</p>
+        <p class="line2">迷子になることは、もうありません。</p>
+        <div class="keys">
+          <div class="key-wrap"><div class="keycap">⌘ J</div><span>戻る</span></div>
+          <div class="key-wrap"><div class="keycap">⌘ K</div><span>進む</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem" class="scene">
+      <div class="browser" style="height: 780px;">
+        <div class="chrome">
+          <div class="traffic"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+          <div class="tabs">
+            <div class="tab"><span class="favicon" style="background:#24292f"></span>PR #128</div>
+            <div class="tab"><span class="favicon" style="background:#111"></span>仕様メモ</div>
+            <div class="tab"><span class="favicon" style="background:#ea4335"></span>Inbox (32)</div>
+            <div class="tab"><span class="favicon" style="background:#f48024"></span>Stack Overflow</div>
+            <div class="tab on"><span class="favicon" style="background:#4a90d9"></span>カレンダー</div>
+            <div class="tab"><span class="favicon" style="background:#1a73e8"></span>Docs</div>
+            <div class="tab"><span class="favicon" style="background:#0f9d58"></span>Sheets</div>
+            <div class="tab"><span class="favicon" style="background:#333"></span>Figma</div>
+          </div>
+          <div class="omnibox"><span class="lock"></span>calendar.google.com</div>
+        </div>
+        <div class="page">
+          <div class="page-inner on">
+            <h2>今週のカレンダー</h2>
+            <p>打ち合わせ、レビュー、そしてさっきまで開いていた仕様メモ…どこだっけ。</p>
+            <div class="cal-row"><span class="dot"></span><b>10:00</b> スプリント計画</div>
+            <div class="cal-row"><span class="dot"></span><b>13:30</b> PR #128 レビュー</div>
+            <div class="cal-row"><span class="dot"></span><b>16:00</b> 仕様メモを読む</div>
+          </div>
+          <div class="lost-mark">?</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="scene">
+      <div class="browser">
+        <div class="chrome">
+          <div class="traffic"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+          <div class="tabs" id="tabs"></div>
+          <div class="omnibox"><span class="lock"></span><span id="url">github.com</span></div>
+        </div>
+        <div class="page" id="page"></div>
+        <div class="picker" id="picker">
+          <div class="panel">
+            <header>
+              <img src="../../icons/icon48.png" alt="">
+              <div>
+                <h3>Tab History</h3>
+                <p>切り替え履歴</p>
+              </div>
+            </header>
+            <ul id="plist"></ul>
+            <footer>
+              <span><kbd>J</kbd> 戻る</span>
+              <span><kbd>K</kbd> 進む</span>
+              <span><kbd>Enter</kbd> 移動</span>
+              <span><kbd>Esc</kbd> 閉じる</span>
+            </footer>
+          </div>
+        </div>
+        <div class="toast" id="toast">⌘ J</div>
+      </div>
+    </section>
+
+    <section id="recap" class="scene recap-bg">
+      <div class="recap-inner">
+        <h2>ショートカットは3つだけ。</h2>
+        <div class="recap-grid">
+          <div class="recap-card">
+            <div class="cap">⌘ J</div>
+            <h3>戻る</h3>
+            <p>一個前に見ていたタブへ。Windows / Linux は Ctrl+J</p>
+          </div>
+          <div class="recap-card">
+            <div class="cap">⌘ K</div>
+            <h3>進む</h3>
+            <p>戻ったあと、先のタブへ。Windows / Linux は Ctrl+K</p>
+          </div>
+          <div class="recap-card">
+            <div class="cap">⌘ ⇧ ,</div>
+            <h3>一覧</h3>
+            <p>履歴から選ぶ。J / K で上下、Enter で移動</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="outro" class="scene outro-bg">
+      <div class="outro-inner">
+        <img src="../../icons/icon128.png" alt="">
+        <h2>Tab History</h2>
+        <p>迷子にならないタブ履歴。</p>
+        <div class="store-pill">Chrome ウェブストアで「Tab History」</div>
+      </div>
+    </section>
+
+    <div id="caption"></div>
+  </div>
+
+  <script>
+    const PAGES = [
+      {
+        id: "gh",
+        tab: "PR #128",
+        url: "github.com/borzoicbeing/tab-history",
+        color: "#24292f",
+        title: "Pull request #128 review",
+        body: "差分を確認して、さっきの仕様メモと見比べたい。",
+        extra: '<div class="chips"><span class="chip">files changed 12</span><span class="chip">+248</span><span class="chip">-36</span></div>'
+      },
+      {
+        id: "notion",
+        tab: "仕様メモ",
+        url: "notion.so/tab-switcher",
+        color: "#111111",
+        title: "仕様メモ / Tab switcher",
+        body: "ショートカットは ⌘J で戻る。⌘K で進む。一覧からも選べる。",
+        extra: '<div class="chips"><span class="chip">Draft</span><span class="chip">Product</span></div>'
+      },
+      {
+        id: "mail",
+        tab: "Inbox (32)",
+        url: "mail.google.com",
+        color: "#ea4335",
+        title: "Inbox (32)",
+        body: "レビュー依頼のメールが届いている。",
+        extra: '<div class="mail-row"><b>Dana</b>PR #128 見ておいて<div></div></div><div class="mail-row"><b>Kenji</b>仕様メモ、最新版です</div>'
+      },
+      {
+        id: "so",
+        tab: "Stack Overflow",
+        url: "stackoverflow.com/questions/tab-history",
+        color: "#f48024",
+        title: "How do I jump back to the last tab?",
+        body: "Ctrl+Tab は開いた順。見ていた順ではない。",
+        extra: '<div class="chips"><span class="chip">chrome</span><span class="chip">keyboard</span><span class="chip">tabs</span></div>'
+      },
+      {
+        id: "cal",
+        tab: "カレンダー",
+        url: "calendar.google.com",
+        color: "#4a90d9",
+        title: "今週のカレンダー",
+        body: "16:00 に仕様メモを読む、と書いてある。",
+        extra: '<div class="cal-row"><span class="dot"></span><b>10:00</b> スプリント計画</div><div class="cal-row"><span class="dot"></span><b>13:30</b> PR #128 レビュー</div><div class="cal-row"><span class="dot"></span><b>16:00</b> 仕様メモを読む</div>'
+      }
+    ];
+
+    const tabsEl = document.getElementById("tabs");
+    const pageEl = document.getElementById("page");
+    const urlEl = document.getElementById("url");
+    const plist = document.getElementById("plist");
+    const picker = document.getElementById("picker");
+    const toast = document.getElementById("toast");
+    const caption = document.getElementById("caption");
+
+    PAGES.forEach((page, index) => {
+      const tab = document.createElement("div");
+      tab.className = "tab" + (index === 0 ? " on" : "");
+      tab.dataset.index = String(index);
+      tab.innerHTML = `<span class="favicon" style="background:${page.color}"></span>${page.tab}`;
+      tabsEl.append(tab);
+
+      const inner = document.createElement("div");
+      inner.className = "page-inner" + (index === 0 ? " on" : "");
+      inner.dataset.index = String(index);
+      inner.innerHTML = `<h2>${page.title}</h2><p>${page.body}</p>${page.extra}`;
+      pageEl.append(inner);
+    });
+
+    let current = 0;
+    let history = [0];
+    let selected = 0;
+
+    function showScene(id) {
+      document.querySelectorAll(".scene").forEach((el) => el.classList.toggle("on", el.id === id));
+    }
+
+    function setCaption(text, dark) {
+      caption.textContent = text || "";
+      caption.classList.toggle("on", Boolean(text));
+      caption.classList.toggle("dark", Boolean(dark));
+    }
+
+    function showPage(index) {
+      current = index;
+      document.querySelectorAll("#tabs .tab").forEach((el, i) => el.classList.toggle("on", i === index));
+      document.querySelectorAll("#page .page-inner").forEach((el, i) => el.classList.toggle("on", i === index));
+      urlEl.textContent = PAGES[index].url;
+    }
+
+    function visit(index) {
+      showPage(index);
+      if (history[history.length - 1] !== index) history.push(index);
+    }
+
+    function renderPicker() {
+      plist.replaceChildren();
+      const visual = [...history].reverse();
+      visual.forEach((pageIndex) => {
+        const page = PAGES[pageIndex];
+        const row = document.createElement("div");
+        row.className = "item" + (pageIndex === selected ? " selected" : "");
+        const now = pageIndex === current ? '<span class="now">いま</span>' : "";
+        row.innerHTML = `
+          <span class="favicon" style="background:${page.color}"></span>
+          <div>
+            <div class="title">${page.title}${now}</div>
+            <div class="host">${page.url.split("/")[0]}</div>
+          </div>`;
+        plist.append(row);
+      });
+    }
+
+    function showToast(label) {
+      toast.textContent = label;
+      toast.classList.add("on");
+      setTimeout(() => toast.classList.remove("on"), 1100);
+    }
+
+    function at(ms, fn) { setTimeout(fn, ms); }
+
+    function start() {
+      if (window.__started) return;
+      window.__started = true;
+      run();
+    }
+
+    function run() {
+    // Timeline matches store/youtube/audio mix (see record.sh)
+    at(2500, () => {
+      showScene("title");
+      setCaption("一個前に見ていたタブ、どこ行った？");
+    });
+    at(12060, () => {
+      showScene("problem");
+      document.querySelector(".lost-mark").classList.add("on");
+      setCaption("さっきまで見ていたページ、どこだっけ？", true);
+    });
+    at(18060, () => {
+      showScene("demo");
+      history = [0];
+      showPage(0);
+      setCaption("切り替えた順番を覚えておきます", true);
+    });
+    at(19000, () => visit(1));
+    at(20000, () => visit(2));
+    at(21000, () => visit(3));
+    at(22000, () => visit(4));
+    at(23750, () => {
+      showToast("⌘ J");
+      showPage(3);
+      setCaption("⌘J で、一個前のタブへ", true);
+    });
+    at(25800, () => {
+      showToast("⌘ J");
+      showPage(2);
+    });
+    at(28500, () => {
+      showToast("⌘ K");
+      showPage(3);
+      setCaption("⌘K で、先に進む", true);
+    });
+    at(30800, () => {
+      showToast("⌘ K");
+      showPage(4);
+    });
+    at(36970, () => {
+      showToast("⌘ ⇧ ,");
+      selected = 4;
+      renderPicker();
+      picker.classList.add("on");
+      setCaption("⌘⇧, で履歴一覧", true);
+    });
+    at(44550, () => {
+      setCaption("J / K で選んで、Enter で移動", true);
+    });
+    at(45150, () => { selected = 3; renderPicker(); });
+    at(45950, () => { selected = 2; renderPicker(); });
+    at(46750, () => { selected = 1; renderPicker(); });
+    at(48600, () => {
+      picker.classList.remove("on");
+      showPage(1);
+    });
+    at(54830, () => {
+      showScene("recap");
+      setCaption("ショートカットは3つだけ");
+    });
+    at(61020, () => {
+      showScene("outro");
+      setCaption("");
+    });
+    }
+
+    const preview = new URLSearchParams(location.search).get("scene");
+    if (preview === "problem") {
+      showScene("problem");
+      document.querySelector(".lost-mark").classList.add("on");
+      setCaption("さっきまで見ていたページ、どこだっけ？", true);
+    } else if (preview === "demo") {
+      showScene("demo");
+      history = [0, 1, 2, 3, 4];
+      showPage(4);
+      selected = 4;
+      renderPicker();
+      picker.classList.add("on");
+      setCaption("⌘⇧, で履歴一覧", true);
+    } else if (preview === "recap") {
+      showScene("recap");
+      setCaption("ショートカットは3つだけ");
+    } else if (preview === "outro") {
+      showScene("outro");
+    }
+
+    document.fonts.ready.then(() => {
+      document.body.dataset.ready = "1";
+    });
+    window.addEventListener("keydown", (event) => {
+      if (event.code === "Space" || event.key === "Enter") {
+        event.preventDefault();
+        start();
+      }
+    });
+    window.addEventListener("click", start);
+  </script>
+</body>
+</html>

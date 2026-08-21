@@ -1,3 +1,7 @@
 .DS_Store
 icons/icon.svg
 extension.pem
+store/youtube/fonts/
+store/youtube/audio/_*
+store/youtube/audio/_wav/
+store/youtube/audio/narration.m4a
